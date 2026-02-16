@@ -1,0 +1,81 @@
+═══════════════════════════════════════════════════════
+  SIMPLE START GUIDE - What To Do Now
+═══════════════════════════════════════════════════════
+
+YOU ARE HERE: You've run the commands but nothing visible happens
+
+═══════════════════════════════════════════════════════
+  STEP 1: Check If Server Is Already Running
+═══════════════════════════════════════════════════════
+
+Open your web browser and go to:
+
+    http://localhost:3000
+
+OR try:
+
+    http://localhost:3002
+
+If the website loads → SERVER IS WORKING! ✅
+
+═══════════════════════════════════════════════════════
+  STEP 2: If Website Doesn't Load, Start Server
+═══════════════════════════════════════════════════════
+
+In PowerShell, run:
+
+    npx next dev
+
+Then:
+1. WAIT 30-60 seconds (don't close terminal!)
+2. Look for message: "✓ Ready in X seconds"
+3. Open browser: http://localhost:3000
+
+═══════════════════════════════════════════════════════
+  STEP 3: What You Should See
+═══════════════════════════════════════════════════════
+
+After running "npx next dev", you should see:
+
+    ▲ Next.js 13.5.6
+    - Local:        http://localhost:3000
+    ✓ Ready in 5.2s
+
+This means server is running! ✅
+
+═══════════════════════════════════════════════════════
+  STEP 4: Open Your Website
+═══════════════════════════════════════════════════════
+
+Once you see "Ready", open browser:
+
+    http://localhost:3000
+
+You should see:
+- CogniveBharat Teach website
+- Blue gradient hero section
+- All your content
+
+═══════════════════════════════════════════════════════
+  QUICK TEST
+═══════════════════════════════════════════════════════
+
+1. Open browser
+2. Go to: http://localhost:3000
+3. If website loads → SUCCESS! 🎉
+4. If error → Server not running, go to Step 2
+
+═══════════════════════════════════════════════════════
+  EASIEST WAY
+═══════════════════════════════════════════════════════
+
+Double-click this file:
+
+    WORKING_START.bat
+
+It will:
+- Start the server
+- Show all output
+- Tell you when ready
+
+═══════════════════════════════════════════════════════
