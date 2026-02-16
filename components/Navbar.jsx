@@ -62,7 +62,7 @@ export default function Navbar() {
           </div>
           <button
             onClick={() => scrollToSection('contact')}
-            className="bg-accent text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#ea580c] transition-colors shadow-md"
+            className="bg-accent text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#d97706] transition-colors shadow-md"
           >
             Get Started
           </button>

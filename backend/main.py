@@ -35,42 +35,65 @@ def send_email(form_data: FormData):
     sender_email = os.getenv("SENDER_EMAIL", "atharvtrigune4235@gmail.com")
     sender_password = os.getenv("SENDER_PASSWORD", "opblwqqdwunwuvsz")
     receiver_email = os.getenv("RECEIVER_EMAIL", "prathmeshpawar206@gmail.com")
-    
+
     # Check if password is set
     if not sender_password:
         print("Warning: SENDER_PASSWORD not set. Email functionality will not work.")
         print("Please set SENDER_PASSWORD in .env file or environment variables.")
         return False
-    
-    # Create message
-    msg = MIMEMultipart()
-    msg['From'] = sender_email
-    msg['To'] = receiver_email
-    msg['Subject'] = f"New {form_data.course} Inquiry from {form_data.name}"
-    
-    # Email body
-    body = f"""
-    New Inquiry Received
-    
-    Name: {form_data.name}
-    Mobile: {form_data.mobile}
-    Email: {form_data.email}
-    Course/Program: {form_data.course}
-    Message: {form_data.message if form_data.message else 'N/A'}
-    
-    ---
-    This email was sent from CogniveBharat Teach website.
-    """
-    
-    msg.attach(MIMEText(body, 'plain'))
-    
+
     try:
-        # Connect to server and send email
+        # Connect to server once and reuse for both emails
         server = smtplib.SMTP(smtp_server, smtp_port)
         server.starttls()
         server.login(sender_email, sender_password)
-        text = msg.as_string()
-        server.sendmail(sender_email, receiver_email, text)
+
+        # 1) Email to admin/receiver
+        admin_msg = MIMEMultipart()
+        admin_msg["From"] = sender_email
+        admin_msg["To"] = receiver_email
+        admin_msg["Subject"] = f"New {form_data.course} Inquiry from {form_data.name}"
+
+        admin_body = f"""
+        New Inquiry Received
+
+        Name: {form_data.name}
+        Mobile: {form_data.mobile}
+        Email: {form_data.email}
+        Course/Program: {form_data.course}
+        Message: {form_data.message if form_data.message else 'N/A'}
+
+        ---
+        This email was sent from CognivaBharat Tech website.
+        """
+
+        admin_msg.attach(MIMEText(admin_body, "plain"))
+        server.sendmail(sender_email, receiver_email, admin_msg.as_string())
+
+        # 2) Thank-you / confirmation email to user
+        user_msg = MIMEMultipart()
+        user_msg["From"] = sender_email
+        user_msg["To"] = form_data.email
+        user_msg["Subject"] = f"Thank you for choosing {form_data.course} - CognivaBharat Tech"
+
+        user_body = f"""
+        Dear {form_data.name},
+
+        Thank you for showing interest in our "{form_data.course}" program at CognivaBharat Tech.
+
+        We have received your details and our team will contact you shortly with payment options
+        and the next steps. Once your payment is completed, you will receive another email with
+        the final confirmation and complete course information.
+
+        If you have any questions, you can reply to this email.
+
+        Warm regards,
+        CognivaBharat Tech Team
+        """
+
+        user_msg.attach(MIMEText(user_body, "plain"))
+        server.sendmail(sender_email, form_data.email, user_msg.as_string())
+
         server.quit()
         return True
     except Exception as e:

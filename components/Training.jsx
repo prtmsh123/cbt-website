@@ -6,6 +6,8 @@ export default function Training() {
   const [showEnrollForm, setShowEnrollForm] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState(null)
   const [showInternshipForm, setShowInternshipForm] = useState(false)
+  const [showThankYou, setShowThankYou] = useState(false)
+  const [lastSubmission, setLastSubmission] = useState(null)
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
@@ -75,7 +77,8 @@ export default function Training() {
       })
 
       if (response.ok) {
-        alert('Form submitted successfully! We will contact you soon.')
+        setLastSubmission(formData)
+        setShowThankYou(true)
         setFormData({ name: '', mobile: '', email: '', course: '' })
         setShowEnrollForm(false)
         setShowInternshipForm(false)
@@ -104,7 +107,7 @@ export default function Training() {
           {courses.map((course) => (
             <div
               key={course.id}
-              className="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200"
+              className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200 h-full flex flex-col justify-between"
             >
               <h3 className="text-xl font-semibold text-secondary mb-4">
                 {course.title}
@@ -119,7 +122,7 @@ export default function Training() {
               </div>
               <button
                 onClick={() => handleEnroll(course)}
-                className="w-full bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#ea580c] transition-colors shadow-md"
+                className="w-full bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#d97706] transition-colors shadow-md"
               >
                 Enroll Now
               </button>
@@ -151,7 +154,7 @@ export default function Training() {
           </ul>
           <button
             onClick={handleInternshipClick}
-            className="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#ea580c] transition-colors shadow-md"
+            className="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#d97706] transition-colors shadow-md"
           >
             Apply for Internship
           </button>
@@ -206,7 +209,7 @@ export default function Training() {
                 <div className="flex gap-4 pt-4">
                   <button
                     type="submit"
-                    className="flex-1 bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#ea580c] transition-colors"
+                    className="flex-1 bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#d97706] transition-colors"
                   >
                     Submit
                   </button>
@@ -223,6 +226,36 @@ export default function Training() {
                   </button>
                 </div>
               </form>
+            </div>
+          </div>
+        )}
+
+        {showThankYou && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl text-center">
+              <h3 className="text-2xl font-bold text-secondary mb-4">
+                Thank you for choosing CognivaBharat Tech!
+              </h3>
+              <p className="text-text mb-2">
+                {lastSubmission?.name
+                  ? `Dear ${lastSubmission.name},`
+                  : 'Dear Learner,'}
+              </p>
+              <p className="text-text mb-4">
+                {lastSubmission?.course
+                  ? `Your interest in our "${lastSubmission.course}" program has been received.`
+                  : 'Your course enquiry has been received.'}
+              </p>
+              <p className="text-text mb-6">
+                Our team will contact you shortly with payment details and next steps.
+                Once your payment is completed, you will get a confirmation email with all the course information.
+              </p>
+              <button
+                onClick={() => setShowThankYou(false)}
+                className="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-md"
+              >
+                Close
+              </button>
             </div>
           </div>
         )}

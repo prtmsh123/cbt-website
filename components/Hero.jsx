@@ -27,7 +27,7 @@ export default function Hero() {
             </button>
             <button
               onClick={() => scrollToSection('training')}
-              className="bg-accent text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#ea580c] transition-all shadow-lg hover:shadow-xl"
+              className="bg-accent text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#d97706] transition-all shadow-lg hover:shadow-xl"
             >
               Join Internship Program
             </button>
